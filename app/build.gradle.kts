@@ -66,24 +66,8 @@ dependencies {
     implementation(libs.androidx.compose.ui.tooling.preview)
     implementation(libs.androidx.compose.material3)
 
-    // Firebase
-    implementation(platform("com.google.firebase:firebase-bom:33.1.2"))
-    implementation("com.google.firebase:firebase-auth-ktx")
-    implementation("com.google.firebase:firebase-firestore-ktx")
-    implementation("com.google.firebase:firebase-storage-ktx")
-
     // AdMob
-    implementation("com.google.android.gms:play-services-ads:23.3.0")
-
-    // Gemini API
-    implementation("com.google.ai:generativeai:0.5.0")
-
-    // OCR
-    implementation("com.google.mlkit:text-recognition:16.0.0")
-
-    // PDF export & reader
-    implementation("com.github.barteksc:android-pdf-viewer:3.2.0-beta.1")
-    implementation("com.itextpdf:itext7-android:7.1.13")
+    implementation(libs.google.play.services.ads)
 
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
