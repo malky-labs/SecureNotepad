@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">دفتر الملاحظات الآمن</string>
+    <string name="app_name">دفتر الملاحظات الآمن PRO</string>
     <string name="share_note">مشاركة الملاحظة</string>
     <string name="note_shared">تمت مشاركة الملاحظة</string>
     <string name="note_deleted">تم حذف الملاحظة</string>
@@ -9,6 +9,11 @@
     <string name="settings">الإعدادات</string>
     <string name="dark_mode">الوضع الداكن</string>
     <string name="language">اللغة</string>
+    <string name="sign_out">تسجيل الخروج</string>
+    <string name="theme">السمة</string>
+    <string name="theme_system">حسب النظام</string>
+    <string name="theme_light">فاتح</string>
+    <string name="theme_dark">داكن</string>
     <string name="ad_blocked">تم حظر الإعلانات أو غير متاحة</string>
     <string name="ad_unavailable">الإعلان غير متاح</string>
     <string name="analysis_complete">اكتمل التحليل</string>
