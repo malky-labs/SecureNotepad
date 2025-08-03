@@ -7,6 +7,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import com.malky.securenotepad.ui.NoteScreen
 import com.malky.securenotepad.ui.theme.SecureNotepadTheme
 
 class MainActivity : ComponentActivity() {
@@ -23,7 +24,7 @@ class MainActivity : ComponentActivity() {
 @Composable
 fun SecureNotepadApp() {
     Scaffold(modifier = Modifier.fillMaxSize()) { _ ->
-        // Main content will be added here
+        NoteScreen(onSave = { })
     }
 }
 
