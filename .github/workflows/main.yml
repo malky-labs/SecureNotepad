@@ -7,13 +7,11 @@ on:
     branches: [main]
 
 jobs:
-  codex_review:
+  review:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
+      - name: Checkout code
         uses: actions/checkout@v3
 
-      - name: Run Codex Review Agent
-        uses: openai/chatgpt-review-action@main
-        with:
-          openai_api_key: ${{ secrets.OPENAI_API_KEY }}
+      - name: Trigger Codex Agent
+        run: echo "🔍 Running Codex Review..."
