@@ -90,15 +90,17 @@ dependencies {
     implementation(libs.google.play.services.ads)
     implementation("com.google.android.gms:play-services-auth:21.0.0")
 
-    // Gemini API
-    implementation("com.google.ai:generativeai:0.5.0")
+    // Gemini API - Google's Generative AI SDK for Android
+    implementation("com.google.ai.client.generativeai:generativeai:0.7.0")
 
     // OCR
     implementation("com.google.mlkit:text-recognition:16.0.0")
 
     // PDF export & reader
-    implementation("com.github.barteksc:android-pdf-viewer:3.2.0-beta.1")
-    implementation("com.itextpdf:itext7-android:7.1.13")
+    // PDF viewer - using maintained fork of AndroidPdfViewer
+    implementation("com.github.mhiew:android-pdf-viewer:3.2.0-beta.3")
+    // PDF generation - using iText 7 Core which is more compatible with Android
+    implementation("com.itextpdf:itext7-core:7.2.5")
 
     // Room
     implementation("androidx.room:room-runtime:2.6.1")
