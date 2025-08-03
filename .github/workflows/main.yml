@@ -1,0 +1,19 @@
+name: Codex Auto Review
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  codex_review:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v3
+
+      - name: Run Codex Review Agent
+        uses: openai/chatgpt-review-action@main
+        with:
+          openai_api_key: ${{ secrets.OPENAI_API_KEY }}
