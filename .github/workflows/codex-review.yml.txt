@@ -1,0 +1,27 @@
+name: Codex Auto Review
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    types: [opened, synchronize]
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Send Code to Codex Agent for Review
+        run: |
+          echo "📤 Sending code to Codex Agent..."
+          curl -X POST https://chatgpt.com/g/g-688f3a07bf648191b48b529c5727258f-codex-reviewer-agent \
+            -H "Content-Type: application/json" \
+            -d '{
+              "event": "review",
+              "repo": "${{ github.repository }}",
+              "branch": "${{ github.ref_name }}",
+              "commit": "${{ github.sha }}",
+              "url": "https://github.com/${{ github.repository }}/commit/${{ github.sha }}"
+            }'
