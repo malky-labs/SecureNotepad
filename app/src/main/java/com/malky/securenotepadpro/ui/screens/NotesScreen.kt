@@ -19,6 +19,7 @@ import com.malky.securenotepadpro.R
 import com.malky.securenotepadpro.data.Note
 import com.malky.securenotepadpro.util.GeminiHelper
 import com.malky.securenotepadpro.util.BannerAd
+import com.malky.securenotepadpro.BuildConfig
 import com.malky.securenotepadpro.viewmodel.NotesViewModel
 import kotlinx.coroutines.launch
 
@@ -70,7 +71,7 @@ fun NotesScreen(navController: NavHostController, viewModel: NotesViewModel = vi
                 }
             }
             Spacer(modifier = Modifier.height(8.dp))
-            BannerAd(adUnitId = "ca-app-pub-5022389133893365/1234567890")
+            BannerAd(adUnitId = BuildConfig.BANNER_AD_UNIT_ID)
         }
     }
 }
