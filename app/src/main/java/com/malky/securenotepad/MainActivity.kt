@@ -36,6 +36,7 @@ import com.google.firebase.ktx.Firebase
 import com.google.ai.client.generativeai.GenerativeModel
 import kotlinx.coroutines.launch
 import java.util.Locale
+import com.malky.securenotepadpro.BuildConfig
 
 class MainActivity : ComponentActivity() {
     private lateinit var auth: FirebaseAuth
@@ -95,7 +96,7 @@ class MainActivity : ComponentActivity() {
     private fun loadRewardAd() {
         RewardedAd.load(
             this,
-            "ca-app-pub-5022389133893365/5224362295",
+            BuildConfig.ADMOB_REWARDED,
             AdRequest.Builder().build(),
             object : RewardedAdLoadCallback() {
                 override fun onAdLoaded(ad: RewardedAd) {
@@ -212,7 +213,7 @@ class MainActivity : ComponentActivity() {
         AndroidView(factory = { ctx ->
             AdView(ctx).apply {
                 setAdSize(AdSize.BANNER)
-                adUnitId = "ca-app-pub-5022389133893365/6300978111"
+                adUnitId = BuildConfig.ADMOB_BANNER
                 loadAd(AdRequest.Builder().build())
                 adListener = object : AdListener() {
                     override fun onAdFailedToLoad(error: LoadAdError) {

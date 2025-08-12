@@ -1,12 +1,24 @@
 import java.util.Properties
 
+val props = Properties().apply {
+    val f = rootProject.file("local.properties")
+    if (f.exists()) f.inputStream().use { load(it) }
+}
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
-    alias(libs.plugins.google.services)
+    // alias(libs.plugins.google.services)
     alias(libs.plugins.firebase.crashlytics)
     kotlin("kapt")
+}
+
+val hasGs = file("$projectDir/google-services.json").exists() ||
+        file("$projectDir/src/debug/google-services.json").exists() ||
+        file("$projectDir/src/release/google-services.json").exists()
+if (hasGs) {
+    apply(plugin = "com.google.gms.google-services")
 }
 
 android {
@@ -22,13 +34,11 @@ android {
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
-        val localProps = Properties()
-        val localPropsFile = rootProject.file("local.properties")
-        if (localPropsFile.exists()) {
-            localProps.load(localPropsFile.inputStream())
-        }
-        val geminiKey = localProps.getProperty("GEMINI_API_KEY", "")
+        val geminiKey = props.getProperty("GEMINI_API_KEY", "")
         buildConfigField("String", "GEMINI_API_KEY", "\"$geminiKey\"")
+        buildConfigField("String", "ADMOB_BANNER", "\"${props.getProperty("ADMOB_BANNER", "")}\"")
+        buildConfigField("String", "ADMOB_INTER", "\"${props.getProperty("ADMOB_INTER", "")}\"")
+        buildConfigField("String", "ADMOB_REWARDED", "\"${props.getProperty("ADMOB_REWARDED", "")}\"")
     }
 
     signingConfigs {
@@ -48,16 +58,13 @@ android {
     buildTypes {
         debug {
             isMinifyEnabled = false
-            buildConfigField("String", "BANNER_AD_UNIT_ID", "\"ca-app-pub-3940256099942544/6300978111\"")
-            buildConfigField("String", "INTERSTITIAL_AD_UNIT_ID", "\"ca-app-pub-3940256099942544/1033173712\"")
-            buildConfigField("String", "REWARDED_AD_UNIT_ID", "\"ca-app-pub-3940256099942544/5224354917\"")
+            buildConfigField("String", "ADMOB_BANNER", "\"ca-app-pub-3940256099942544/6300978111\"")
+            buildConfigField("String", "ADMOB_INTER", "\"ca-app-pub-3940256099942544/1033173712\"")
+            buildConfigField("String", "ADMOB_REWARDED", "\"ca-app-pub-3940256099942544/5224354917\"")
         }
         release {
             isMinifyEnabled = true
             signingConfig = signingConfigs.getByName("release")
-            buildConfigField("String", "BANNER_AD_UNIT_ID", "\"ca-app-pub-5022389133893365/5142471805\"")
-            buildConfigField("String", "INTERSTITIAL_AD_UNIT_ID", "\"ca-app-pub-5022389133893365/7917094364\"")
-            buildConfigField("String", "REWARDED_AD_UNIT_ID", "\"ca-app-pub-5022389133893365/3340034036\"")
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
@@ -96,11 +103,13 @@ dependencies {
     implementation("com.google.firebase:firebase-firestore-ktx")
 
     // AdMob
-    implementation(libs.google.play.services.ads)
-    implementation("com.google.android.gms:play-services-auth:21.0.0")
+    implementation("com.google.android.gms:play-services-ads:23.0.0")
+    // implementation(libs.google.play.services.ads)
+    // implementation("com.google.android.gms:play-services-auth:21.0.0")
 
     // Gemini API - Google's Generative AI SDK for Android
-    implementation("com.google.ai.client.generativeai:generativeai-client:0.6.0")
+    implementation("com.google.ai.client.generativeai:generativeai:0.6.0")
+    // implementation("com.google.ai.client.generativeai:generativeai-client:0.6.0")
 
     // OCR
     implementation("com.google.mlkit:text-recognition:16.0.0")
@@ -109,7 +118,8 @@ dependencies {
     // PDF viewer - using maintained fork of AndroidPdfViewer
     implementation("com.github.mhiew:android-pdf-viewer:3.2.0-beta.3")
     // PDF generation - using PdfBox-Android
-    implementation("com.github.TomRoush:PdfBox-Android:2.0.27.0")
+    implementation("com.tom-roush:pdfbox-android:2.0.27.0")
+    // implementation("com.github.TomRoush:PdfBox-Android:2.0.27.0")
 
     // Room
     implementation("androidx.room:room-runtime:2.7.2")
