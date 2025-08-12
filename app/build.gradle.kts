@@ -46,9 +46,18 @@ android {
     }
 
     buildTypes {
-        release {
+        debug {
             isMinifyEnabled = false
+            buildConfigField("String", "BANNER_AD_UNIT_ID", "\"ca-app-pub-3940256099942544/6300978111\"")
+            buildConfigField("String", "INTERSTITIAL_AD_UNIT_ID", "\"ca-app-pub-3940256099942544/1033173712\"")
+            buildConfigField("String", "REWARDED_AD_UNIT_ID", "\"ca-app-pub-3940256099942544/5224354917\"")
+        }
+        release {
+            isMinifyEnabled = true
             signingConfig = signingConfigs.getByName("release")
+            buildConfigField("String", "BANNER_AD_UNIT_ID", "\"ca-app-pub-5022389133893365/5142471805\"")
+            buildConfigField("String", "INTERSTITIAL_AD_UNIT_ID", "\"ca-app-pub-5022389133893365/7917094364\"")
+            buildConfigField("String", "REWARDED_AD_UNIT_ID", "\"ca-app-pub-5022389133893365/3340034036\"")
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
