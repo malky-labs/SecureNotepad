@@ -88,6 +88,10 @@ kotlin {
     }
 }
 
+configurations.all {
+    exclude(group = "com.google.android.gms", module = "play-services-measurement-api")
+}
+
 dependencies {
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
