@@ -9,7 +9,6 @@ import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.unit.dp
@@ -19,7 +18,6 @@ import com.malky.securenotepadpro.R
 import com.malky.securenotepadpro.data.Note
 import com.malky.securenotepadpro.util.GeminiHelper
 import com.malky.securenotepadpro.util.BannerAd
-import com.malky.securenotepadpro.BuildConfig
 import com.malky.securenotepadpro.viewmodel.NotesViewModel
 import kotlinx.coroutines.launch
 
@@ -71,7 +69,7 @@ fun NotesScreen(navController: NavHostController, viewModel: NotesViewModel = vi
                 }
             }
             Spacer(modifier = Modifier.height(8.dp))
-            BannerAd(adUnitId = BuildConfig.BANNER_AD_UNIT_ID)
+            BannerAd()
         }
     }
 }

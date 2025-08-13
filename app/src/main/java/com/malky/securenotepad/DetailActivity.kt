@@ -23,6 +23,7 @@ import com.google.android.gms.ads.LoadAdError
 import com.google.android.gms.ads.interstitial.InterstitialAd
 import com.google.android.gms.ads.interstitial.InterstitialAdLoadCallback
 import com.google.android.gms.ads.MobileAds
+import com.malky.securenotepadpro.BuildConfig
 
 class DetailActivity : ComponentActivity() {
     private var interstitialAd: InterstitialAd? = null
@@ -44,7 +45,7 @@ class DetailActivity : ComponentActivity() {
         val adRequest = AdRequest.Builder().build()
         InterstitialAd.load(
             this,
-            "ca-app-pub-5022389133893365/1033173712",
+            BuildConfig.ADMOB_INTER,
             adRequest,
             object : InterstitialAdLoadCallback() {
                 override fun onAdLoaded(ad: InterstitialAd) {
