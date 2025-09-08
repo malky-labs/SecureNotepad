@@ -111,7 +111,7 @@ dependencies {
     implementation("com.google.firebase:firebase-firestore-ktx")
 
     // AdMob
-    implementation("com.google.android.gms:play-services-ads:23.0.0")
+    implementation("com.google.android.gms:play-services-ads:24.6.0")
     // implementation(libs.google.play.services.ads)
     // implementation("com.google.android.gms:play-services-auth:21.0.0")
 
