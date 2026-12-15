@@ -1,14 +1,9 @@
 package com.malky.securenotepadpro.util
 
-import com.google.ai.client.generativeai.GenerativeModel
-import com.malky.securenotepadpro.BuildConfig
-
+// Legacy compatibility stub. No credentials or networking exist in this class.
+@Deprecated("Outbound note summarization is disabled")
 object GeminiHelper {
-    suspend fun summarize(text: String): String {
-        val apiKey = BuildConfig.GEMINI_API_KEY
-        if (apiKey.isBlank()) return ""
-        val model = GenerativeModel(modelName = "gemini-pro", apiKey = apiKey)
-        val response = model.generateContent(text)
-        return response.text ?: ""
-    }
+    @Suppress("UNUSED_PARAMETER")
+    suspend fun summarize(text: String): String =
+        throw UnsupportedOperationException("Outbound note summarization is disabled")
 }

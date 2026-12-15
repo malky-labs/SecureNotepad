@@ -16,7 +16,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.lifecycleScope
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.appcompat.app.AppCompatDelegate
 import com.google.android.gms.ads.*
@@ -33,7 +32,6 @@ import com.google.firebase.analytics.ktx.analytics
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.GoogleAuthProvider
 import com.google.firebase.ktx.Firebase
-import com.google.ai.client.generativeai.GenerativeModel
 import kotlinx.coroutines.launch
 import java.util.Locale
 import com.malky.securenotepadpro.BuildConfig
@@ -154,10 +152,6 @@ class MainActivity : ComponentActivity() {
                     }
                 }
                 Spacer(modifier = Modifier.height(8.dp))
-                Button(onClick = { analyzeNote(note) }, modifier = Modifier.fillMaxWidth()) {
-                    Text(stringResource(id = R.string.analyze))
-                }
-                Spacer(modifier = Modifier.height(8.dp))
                 Button(onClick = {
                     startActivity(Intent(this@MainActivity, SettingsActivity::class.java))
                 }, modifier = Modifier.fillMaxWidth()) {
@@ -176,34 +170,6 @@ class MainActivity : ComponentActivity() {
             startActivity(Intent.createChooser(intent, getString(R.string.share_note)))
             Toast.makeText(this, R.string.note_shared, Toast.LENGTH_SHORT).show()
             analytics.logEvent("note_shared", null)
-        }
-    }
-
-    private fun analyzeNote(text: String) {
-        if (text.isBlank()) return
-        if (!premiumUnlocked) {
-            rewardedAd?.show(this) { _: RewardItem? ->
-                premiumUnlocked = true
-                analyzeNote(text)
-            } ?: run {
-                Toast.makeText(this, R.string.ad_unavailable, Toast.LENGTH_LONG).show()
-            }
-            return
-        }
-        lifecycleScope.launch {
-            try {
-                val model = GenerativeModel(modelName = "gemini-pro", apiKey = "AIzaSyA-M1WITZ_W6MMDTLdBhNELWutEO29Hnk8")
-                val response = model.generateContent("Summarize the following note: $text")
-                val summary = response.text ?: ""
-                analytics.logEvent("note_analyzed", null)
-                val intent = Intent(this@MainActivity, DetailActivity::class.java).apply {
-                    putExtra("text", summary)
-                }
-                startActivity(intent)
-                Toast.makeText(this@MainActivity, R.string.analysis_complete, Toast.LENGTH_SHORT).show()
-            } catch (e: Exception) {
-                Toast.makeText(this@MainActivity, e.message, Toast.LENGTH_LONG).show()
-            }
         }
     }
 

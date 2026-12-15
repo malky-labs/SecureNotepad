@@ -35,8 +35,6 @@ android {
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
-        val geminiKey = props.getProperty("GEMINI_API_KEY", "")
-        buildConfigField("String", "GEMINI_API_KEY", "\"$geminiKey\"")
         buildConfigField("String", "ADMOB_BANNER", "\"${props.getProperty("ADMOB_BANNER", "")}\"")
         buildConfigField("String", "ADMOB_INTER", "\"${props.getProperty("ADMOB_INTER", "")}\"")
         buildConfigField("String", "ADMOB_REWARDED", "\"${props.getProperty("ADMOB_REWARDED", "")}\"")
@@ -115,9 +113,6 @@ dependencies {
     // implementation(libs.google.play.services.ads)
     // implementation("com.google.android.gms:play-services-auth:21.0.0")
 
-    // Gemini API - Google's Generative AI SDK for Android
-    implementation("com.google.ai.client.generativeai:generativeai:0.6.0")
-    // implementation("com.google.ai.client.generativeai:generativeai-client:0.6.0")
 
     // OCR
     implementation("com.google.mlkit:text-recognition:16.0.0")

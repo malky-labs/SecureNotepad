@@ -16,16 +16,13 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
 import com.malky.securenotepadpro.R
 import com.malky.securenotepadpro.data.Note
-import com.malky.securenotepadpro.util.GeminiHelper
 import com.malky.securenotepadpro.util.BannerAd
 import com.malky.securenotepadpro.viewmodel.NotesViewModel
-import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun NotesScreen(navController: NavHostController, viewModel: NotesViewModel = viewModel()) {
     val notes by viewModel.notes.collectAsState()
-    val scope = rememberCoroutineScope()
     var textState by remember { mutableStateOf(TextFieldValue("")) }
 
     Scaffold(
@@ -54,18 +51,13 @@ fun NotesScreen(navController: NavHostController, viewModel: NotesViewModel = vi
             OutlinedTextField(
                 value = textState,
                 onValueChange = { textState = it },
-                label = { Text(stringResource(R.string.analyze)) },
+                
                 modifier = Modifier.fillMaxWidth()
             )
             Spacer(modifier = Modifier.height(8.dp))
             LazyColumn {
                 items(notes) { note ->
-                    NoteItem(note = note, onDelete = { viewModel.deleteNote(note) }, onAnalyze = {
-                        scope.launch {
-                            val summary = GeminiHelper.summarize(note.content)
-                            // Show summary (placeholder)
-                        }
-                    })
+                    NoteItem(note = note, onDelete = { viewModel.deleteNote(note) })
                 }
             }
             Spacer(modifier = Modifier.height(8.dp))
@@ -75,14 +67,14 @@ fun NotesScreen(navController: NavHostController, viewModel: NotesViewModel = vi
 }
 
 @Composable
-private fun NoteItem(note: Note, onDelete: () -> Unit, onAnalyze: () -> Unit) {
+private fun NoteItem(note: Note, onDelete: () -> Unit) {
     Card(modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(text = note.content)
             Row {
                 TextButton(onClick = onDelete) { Text(stringResource(id = R.string.delete_note)) }
-                TextButton(onClick = onAnalyze) { Text(stringResource(id = R.string.analyze)) }
             }
         }
     }
 }
+
